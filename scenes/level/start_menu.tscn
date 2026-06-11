@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://b1rcti07pifqc"]
+
+[ext_resource type="Script" uid="uid://dfs8djfktw1gc" path="res://scripts/level/start_menu.gd" id="1_lki8q"]
+[ext_resource type="Texture2D" uid="uid://dcvl8ymixedeg" path="res://assets/pictures/background/start_background.png" id="2_qryug"]
+[ext_resource type="Texture2D" uid="uid://y15bgsuqsnsd" path="res://assets/pictures/background/startgame_button_icon.png" id="3_qryug"]
+[ext_resource type="PackedScene" uid="uid://1yw22q2rij5a" path="res://scenes/level/scene_changer.tscn" id="4_qryug"]
+[ext_resource type="Resource" uid="uid://2tsb2hh3cs7" path="res://scenes/dialog/Dialogs1.tres" id="5_pa8mx"]
+
+[node name="StartMenu" type="Node"]
+script = ExtResource("1_lki8q")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qryug")
+expand_mode = 1
+
+[node name="TextureButton" type="TextureButton" parent="."]
+visible = false
+offset_left = 1004.9999
+offset_top = 1007.9999
+offset_right = 2413.0
+offset_bottom = 1775.9999
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("3_qryug")
+stretch_mode = 4
+
+[node name="SceneChanger" parent="." instance=ExtResource("4_qryug")]
+next_scene_path = "res://scenes/tutorial/game_tutorial_1.tscn"
+dialogs = ExtResource("5_pa8mx")
+
+[node name="2pGameButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 1387.0
+offset_top = 1099.0
+offset_right = 1805.0
+offset_bottom = 1262.0
+theme_override_font_sizes/font_size = 128
+text = "双人游戏"
+
+[node name="StroyGameButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 804.0
+offset_top = 1096.0
+offset_right = 1222.0
+offset_bottom = 1259.0
+theme_override_font_sizes/font_size = 128
+text = "单人游戏"
+
+[node name="ExitButton" type="Button" parent="."]
+offset_left = 1384.0
+offset_top = 1345.0
+offset_right = 1802.0
+offset_bottom = 1508.0
+theme_override_font_sizes/font_size = 128
+text = "退出游戏"
+
+[node name="SettingButton" type="Button" parent="."]
+offset_left = 810.0
+offset_top = 1339.0
+offset_right = 1221.0
+offset_bottom = 1502.0
+theme_override_font_sizes/font_size = 128
+text = "设置"
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogGroup" load_steps=5 format=3 uid="uid://i1s21weirfw5"]
+
+[ext_resource type="Script" uid="uid://dh4oayjp15q45" path="res://scripts/dialog/dialog.gd" id="1_e15df"]
+[ext_resource type="Script" uid="uid://b03vbtf8pcqb" path="res://scripts/dialog/dialog_group.gd" id="2_3xtu2"]
+
+[sub_resource type="Resource" id="Resource_e15df"]
+script = ExtResource("1_e15df")
+text = "他怎么突然就不说话了……刚才还好好的，怎么一下子就冷下来了，是我哪句话说错了吗？
+我盯着聊天框看了一遍又一遍，手指悬在输入框上，删了又打，打了又删。是不是我太黏人了，让他觉得烦了？是不是我刚刚太在意小事，惹他不高兴了？他是不是不想理我了？是不是觉得我很麻烦？
+是不是他心里已经没有那么喜欢我了，只是懒得说？会不会其实他早就想疏远我了，只是今天终于表现出来了？
+我越想越慌，心脏突突地跳，明明没做什么，却像做错了事一样忐忑。我不敢多发消息，怕他觉得我纠缠，可我不发，又怕他彻底忘了我，慢慢就不要我了。
+为什么不能好好跟我说句话呢？哪怕一句 “在忙” 也好啊……
+是不是我不配被好好对待？是不是我太敏感太矫情了？可我只是想被他放在心上，只是想知道他还在意我而已。
+万一他就这么一直冷下去，慢慢离开我了怎么办？
+我好像又要被丢下了……"
+metadata/_custom_type_script = "uid://dh4oayjp15q45"
+
+[sub_resource type="Resource" id="Resource_3xtu2"]
+script = ExtResource("1_e15df")
+text = "我是个情感淡漠的男生，准确地说，是我习惯把自己的各种情绪藏起来。我觉得，被情绪影响判断是不理智的表现，所以便克制感性，始终用理性去面对世界。
+
+上个月，我与她在草坪上相识。我喜欢活泼又热情的她，真可爱呢，让我幻想起了故事里美好的爱情......不对，这是现实，理性一点。她凑过来要了我微信，我有些受宠若惊，后面很快成了男女朋友，顺利地我都有些发懵。
+
+既然开启了这段关系，那就好好经营吧。不过她有时好像太关心我了，搞得我有些难受，我不清楚，自己能否坚持这段感情......"
+metadata/_custom_type_script = "uid://dh4oayjp15q45"
+
+[resource]
+script = ExtResource("2_3xtu2")
+dialog_group = Array[ExtResource("1_e15df")]([SubResource("Resource_e15df"), SubResource("Resource_3xtu2")])
+metadata/_custom_type_script = "uid://b03vbtf8pcqb"

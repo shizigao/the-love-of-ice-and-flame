@@ -1,0 +1,2 @@
+extends ObjectGenerator
+class_name ObstacleGenerator

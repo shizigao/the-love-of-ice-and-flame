@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://mf1yedvnutdf"]
+
+[ext_resource type="PackedScene" uid="uid://dpegv8cfqlwxs" path="res://two_player_mode/scenes/level/anxious_scene.tscn" id="1_mpuj8"]
+[ext_resource type="Script" uid="uid://ktdcq2b26kvs" path="res://two_player_mode/scenes/level/main.gd" id="1_tdwhi"]
+[ext_resource type="PackedScene" uid="uid://c63lpck8gbuad" path="res://two_player_mode/scenes/level/avoidant_scene.tscn" id="2_bqbpc"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_tdwhi")
+
+[node name="Window" type="Window" parent="."]
+oversampling_override = 1.0
+position = Vector2i(0, 400)
+size = Vector2i(1280, 800)
+content_scale_mode = 1
+content_scale_factor = 0.5
+
+[node name="AnxiousScene" parent="Window" instance=ExtResource("1_mpuj8")]
+
+[node name="Window2" type="Window" parent="."]
+oversampling_override = 1.0
+position = Vector2i(1280, 400)
+size = Vector2i(1280, 800)
+content_scale_mode = 1
+content_scale_factor = 0.5
+
+[node name="AvoidantScene" parent="Window2" instance=ExtResource("2_bqbpc")]

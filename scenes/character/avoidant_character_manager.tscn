@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://dc1deriohadia"]
+
+[ext_resource type="PackedScene" uid="uid://cag0jknyg51cw" path="res://scenes/character/abstract_character_manager.tscn" id="1_pmp5q"]
+[ext_resource type="Script" uid="uid://7h0eg4qk0gtf" path="res://scripts/character/avoidant_character_manager.gd" id="2_1bhq0"]
+[ext_resource type="Texture2D" uid="uid://2v52nehwac1x" path="res://assets/SFX/frozen_screen.png" id="3_1bhq0"]
+[ext_resource type="Texture2D" uid="uid://c4bdo7l3l6lhg" path="res://assets/SFX/flame_sea.png" id="4_0mutv"]
+
+[node name="AvoidantCharacterManager" instance=ExtResource("1_pmp5q")]
+script = ExtResource("2_1bhq0")
+
+[node name="FrozenScreen" type="TextureRect" parent="." index="10"]
+visible = false
+offset_right = 2730.0
+offset_bottom = 1535.0
+scale = Vector2(0.94, 1.05)
+texture = ExtResource("3_1bhq0")
+
+[node name="FlameSea" type="TextureRect" parent="." index="11"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.95, 1.05)
+texture = ExtResource("4_0mutv")

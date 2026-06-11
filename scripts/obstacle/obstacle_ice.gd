@@ -1,0 +1,2 @@
+extends AbstractObstacle
+class_name ObstacleIce

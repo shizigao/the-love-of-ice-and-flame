@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3 uid="uid://yicq77cqscah"]
+
+[ext_resource type="Script" uid="uid://b6q7xhmebh52q" path="res://scripts/endings/ending_2.gd" id="1_ypf7l"]
+
+[node name="Ending2" type="Node2D"]
+script = ExtResource("1_ypf7l")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12347304, 0.12347304, 0.12347304, 1)
+
+[node name="Title" type="Label" parent="CanvasLayer"]
+offset_left = 927.0
+offset_top = 159.0
+offset_right = 1666.0
+offset_bottom = 556.0
+theme_override_font_sizes/font_size = 256
+text = "Ending 2"
+
+[node name="text" type="Label" parent="CanvasLayer"]
+offset_left = 144.0
+offset_top = 494.0
+offset_right = 2360.0
+offset_bottom = 1281.0
+theme_override_font_sizes/font_size = 128
+text = "两人虽然克服了感情上的种种障碍，但他始终
+没能敞开心扉。烈阳没能融化坚冰，在日积月累
+的摩擦退让后，她终于忍受不了冷漠的他，提出
+分手。（下一次，尝试让冰封值降低到0吧）
+"
+
+[node name="BadEnding" type="Label" parent="CanvasLayer"]
+offset_left = 1704.0
+offset_top = 1297.0
+offset_right = 2503.0
+offset_bottom = 1562.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "Bad Ending"
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+offset_left = 974.0
+offset_top = 1338.0
+offset_right = 1596.0
+offset_bottom = 1501.0
+theme_override_font_sizes/font_size = 128
+text = "从头重新开始"
+
+[node name="Button2" type="Button" parent="CanvasLayer"]
+offset_left = 125.0
+offset_top = 1336.0
+offset_right = 850.0
+offset_bottom = 1499.0
+theme_override_font_sizes/font_size = 128
+text = "从本关重新开始
+"
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_button_2_pressed"]

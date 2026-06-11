@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d071lqld24ayk"]
+
+[ext_resource type="PackedScene" uid="uid://1kegldx2w0j2" path="res://scenes/generator/object_generator.tscn" id="1_7ycbv"]
+[ext_resource type="Script" uid="uid://bmthbrqat7f8k" path="res://scripts/generator/obstacle_generator.gd" id="2_lxves"]
+
+[node name="ObstacleGenerator" instance=ExtResource("1_7ycbv")]
+script = ExtResource("2_lxves")
+generate_interval = null
+is_ground = null
+activate = null

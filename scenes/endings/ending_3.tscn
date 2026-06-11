@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3 uid="uid://m54s3kw0jtdj"]
+
+[ext_resource type="Script" uid="uid://crd71r14q7jkv" path="res://scripts/endings/ending_3.gd" id="1_jccex"]
+
+[node name="Ending3" type="Node2D"]
+script = ExtResource("1_jccex")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12347304, 0.12347304, 0.12347304, 1)
+
+[node name="Title" type="Label" parent="CanvasLayer"]
+offset_left = 927.0
+offset_top = 159.0
+offset_right = 1666.0
+offset_bottom = 556.0
+theme_override_font_sizes/font_size = 256
+text = "Ending 3
+"
+
+[node name="text" type="Label" parent="CanvasLayer"]
+offset_left = 135.0
+offset_top = 537.0
+offset_right = 2388.0
+offset_bottom = 1008.0
+theme_override_font_sizes/font_size = 128
+text = "烈阳褪去了火焰，坚冰融化了冰霜。在包容和改变
+中，两人都放下了自己性格的执念，接纳了对方的
+需求，最终走到了一起。"
+
+[node name="BadEnding" type="Label" parent="CanvasLayer"]
+offset_left = 1985.0
+offset_top = 1054.0
+offset_right = 2478.0
+offset_bottom = 1537.0
+theme_override_colors/font_color = Color(1, 0.32450917, 0.5735377, 1)
+theme_override_font_sizes/font_size = 200
+text = "Happy 
+Ending"
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+offset_left = 974.0
+offset_top = 1338.0
+offset_right = 1596.0
+offset_bottom = 1501.0
+theme_override_font_sizes/font_size = 128
+text = "从头重新开始"
+
+[node name="Button2" type="Button" parent="CanvasLayer"]
+offset_left = 125.0
+offset_top = 1336.0
+offset_right = 850.0
+offset_bottom = 1499.0
+theme_override_font_sizes/font_size = 128
+text = "从本关重新开始
+"
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_button_2_pressed"]

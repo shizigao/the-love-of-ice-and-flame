@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2ebbjd8c5mdb"]
+
+[ext_resource type="PackedScene" uid="uid://dyo8v41ecjv1u" path="res://scenes/obstacle/abstract_obstacle.tscn" id="1_busf2"]
+[ext_resource type="Script" uid="uid://cb4v3v37yjmm7" path="res://scripts/obstacle/obstacle_snowstorm.gd" id="2_370vb"]
+[ext_resource type="Texture2D" uid="uid://d2eb6vxditefd" path="res://assets/pictures/obstacle/snowstorm.png" id="3_370vb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o0hoq"]
+size = Vector2(205, 73)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_370vb"]
+size = Vector2(19.999998, 28)
+
+[node name="ObstacleSnowstorm" instance=ExtResource("1_busf2")]
+script = ExtResource("2_370vb")
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(2.5, 0.5)
+shape = SubResource("RectangleShape2D_o0hoq")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(56, 4.7683716e-07)
+shape = SubResource("RectangleShape2D_370vb")
+
+[node name="Sprite2D" parent="." index="2"]
+texture = ExtResource("3_370vb")

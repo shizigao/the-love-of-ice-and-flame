@@ -1,0 +1,2 @@
+extends AbstractBarUI
+class_name FrozenBarUI

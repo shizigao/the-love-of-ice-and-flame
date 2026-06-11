@@ -1,0 +1,156 @@
+[gd_scene load_steps=26 format=3 uid="uid://d3ey3sdg6kr1y"]
+
+[ext_resource type="PackedScene" uid="uid://bvwsta0qhidn0" path="res://scenes/background/background_fire.tscn" id="1_imd3s"]
+[ext_resource type="PackedScene" uid="uid://bf5r8g0e4bcai" path="res://scenes/character/avoidant_character_state_bar.tscn" id="2_nf8e0"]
+[ext_resource type="PackedScene" uid="uid://gnvy4ml8cdgp" path="res://scenes/level/line.tscn" id="3_uxk87"]
+[ext_resource type="PackedScene" uid="uid://b6ixawtqjcbq2" path="res://scenes/character/avoidant_character.tscn" id="4_c7pv0"]
+[ext_resource type="PackedScene" uid="uid://dc1deriohadia" path="res://scenes/character/avoidant_character_manager.tscn" id="4_jqalx"]
+[ext_resource type="PackedScene" uid="uid://od8bdsxailyi" path="res://scenes/ability/ability_ice_pick.tscn" id="5_lhhxw"]
+[ext_resource type="PackedScene" uid="uid://b6cl3ivpumfu8" path="res://scenes/level/gameover_ui.tscn" id="6_ia0c8"]
+[ext_resource type="PackedScene" uid="uid://6u3cowgqlop3" path="res://scenes/level/object_detector.tscn" id="7_imd3s"]
+[ext_resource type="PackedScene" uid="uid://syds3svt1851" path="res://scenes/obstacle/obstacle_flame.tscn" id="8_3ln7n"]
+[ext_resource type="PackedScene" uid="uid://d071lqld24ayk" path="res://scenes/generator/obstacle_generator.tscn" id="8_f4w0p"]
+[ext_resource type="PackedScene" uid="uid://da5f4n3u2fer8" path="res://scenes/generator/generator_accelerator.tscn" id="10_jifik"]
+[ext_resource type="PackedScene" uid="uid://eg2q3acsuiq2" path="res://scenes/obstacle/obstacle_fireball.tscn" id="11_uirsf"]
+[ext_resource type="PackedScene" uid="uid://c8qsojsv88igs" path="res://scenes/obstacle/obstacle_lava.tscn" id="12_ot3ut"]
+[ext_resource type="PackedScene" uid="uid://p5gyil6dn3p2" path="res://scenes/level/pause_interface.tscn" id="16_ot3ut"]
+[ext_resource type="PackedScene" uid="uid://bj5no51il1s55" path="res://scenes/level/level_manager_for_scene_4.tscn" id="16_uirsf"]
+[ext_resource type="PackedScene" uid="uid://c08ugvyete4hi" path="res://scenes/generator/item_generator.tscn" id="17_bw23q"]
+[ext_resource type="PackedScene" uid="uid://xinhmvh82rf7" path="res://scenes/items/item_heartfire.tscn" id="18_t35j4"]
+[ext_resource type="PackedScene" uid="uid://c64h8nt6ng56n" path="res://scenes/items/item_health_potion.tscn" id="19_kt3k6"]
+[ext_resource type="PackedScene" uid="uid://0wppl33rsmxg" path="res://scenes/items/item_ice_pick_in_bottle.tscn" id="20_8og16"]
+[ext_resource type="PackedScene" uid="uid://xk0j4gsdyj3d" path="res://scenes/items/item_icecore.tscn" id="21_lhhxw"]
+[ext_resource type="PackedScene" uid="uid://bah021y1twf5f" path="res://scenes/character/anxious_character_behavior_simulator.tscn" id="21_o7do8"]
+[ext_resource type="PackedScene" uid="uid://dha183eatidie" path="res://scenes/controller/object_controller.tscn" id="22_v7p26"]
+[ext_resource type="Script" uid="uid://bbhdp43utf8aa" path="res://scripts/level/scene_4_musice_manager.gd" id="24_imd3s"]
+[ext_resource type="PackedScene" uid="uid://ctc8x4lpthvkj" path="res://scenes/level/scene_move_speed_accelerator.tscn" id="25_f4w0p"]
+[ext_resource type="PackedScene" uid="uid://1yw22q2rij5a" path="res://scenes/level/scene_changer.tscn" id="26_uirsf"]
+
+[node name="GameScene4" type="Node"]
+
+[node name="BackgroundFire" parent="." instance=ExtResource("1_imd3s")]
+
+[node name="Characters" type="Node" parent="."]
+
+[node name="AvoidantCharacterStateBar" parent="Characters" instance=ExtResource("2_nf8e0")]
+
+[node name="AvoidantCharacter" parent="Characters" instance=ExtResource("4_c7pv0")]
+
+[node name="AvoidantCharacterManager" parent="Characters" node_paths=PackedStringArray("character", "state_bar") instance=ExtResource("4_jqalx")]
+ability_2_scene = ExtResource("5_lhhxw")
+character = NodePath("../AvoidantCharacter")
+state_bar = NodePath("../AvoidantCharacterStateBar")
+
+[node name="Line" type="Node" parent="."]
+
+[node name="Line" parent="Line" instance=ExtResource("3_uxk87")]
+
+[node name="Line2" parent="Line" instance=ExtResource("3_uxk87")]
+line_index = 1
+
+[node name="Line3" parent="Line" instance=ExtResource("3_uxk87")]
+position = Vector2(-21, 54)
+line_index = 2
+
+[node name="ObjectDetectors" type="Node" parent="."]
+
+[node name="ObjectDetector2" parent="ObjectDetectors" instance=ExtResource("7_imd3s")]
+line_index = 1
+
+[node name="ObjectDetector3" parent="ObjectDetectors" instance=ExtResource("7_imd3s")]
+line_index = 2
+
+[node name="ObjectDetector" parent="ObjectDetectors" instance=ExtResource("7_imd3s")]
+
+[node name="ObjectDetector4" parent="ObjectDetectors" instance=ExtResource("7_imd3s")]
+is_ground = 1
+
+[node name="ObjectDetector5" parent="ObjectDetectors" instance=ExtResource("7_imd3s")]
+is_ground = 1
+line_index = 1
+
+[node name="ObjectDetector6" parent="ObjectDetectors" instance=ExtResource("7_imd3s")]
+is_ground = 1
+line_index = 2
+
+[node name="Obstacles" type="Node" parent="."]
+
+[node name="ObstacleFlameGenerator" parent="Obstacles" instance=ExtResource("8_f4w0p")]
+object_scene = ExtResource("8_3ln7n")
+generate_interval = 1.0
+is_ground = 0
+activate = true
+
+[node name="GeneratorAccelerator" parent="Obstacles/ObstacleFlameGenerator" instance=ExtResource("10_jifik")]
+final_interval_rate = 0.4
+
+[node name="ObstacleFireballGenerator" parent="Obstacles" instance=ExtResource("8_f4w0p")]
+object_scene = ExtResource("11_uirsf")
+generate_interval = 1.0
+is_ground = 1
+activate = true
+
+[node name="GeneratorAccelerator" parent="Obstacles/ObstacleFireballGenerator" instance=ExtResource("10_jifik")]
+final_interval_rate = 0.4
+
+[node name="ObstacleLavaGenerator" parent="Obstacles" instance=ExtResource("8_f4w0p")]
+object_scene = ExtResource("12_ot3ut")
+generate_interval = 8.0
+is_ground = 0
+activate = true
+show_notice = true
+notice_position = 1
+spawn_positions = Array[Vector2]([Vector2(-400, 600), Vector2(-400, 1000), Vector2(-400, 1400)])
+
+[node name="GeneratorAccelerator" parent="Obstacles/ObstacleLavaGenerator" instance=ExtResource("10_jifik")]
+final_interval_rate = 0.4
+
+[node name="LevelUI" type="Node" parent="."]
+
+[node name="GameoverUI" parent="LevelUI" instance=ExtResource("6_ia0c8")]
+visible = false
+
+[node name="PauseInterface" parent="LevelUI" instance=ExtResource("16_ot3ut")]
+visible = false
+scene_path = "res://scenes/level/game_scene_4.tscn"
+
+[node name="LevelManagerForScene4" parent="LevelUI" instance=ExtResource("16_uirsf")]
+
+[node name="Items" type="Node" parent="."]
+
+[node name="ItemHeartfireGenerator" parent="Items" instance=ExtResource("17_bw23q")]
+object_scene = ExtResource("18_t35j4")
+generate_interval = 12.0
+is_ground = 1
+
+[node name="ItemHealthPotionGenerator" parent="Items" instance=ExtResource("17_bw23q")]
+object_scene = ExtResource("19_kt3k6")
+generate_interval = 4.8
+
+[node name="GeneratorAccelerator" parent="Items/ItemHealthPotionGenerator" instance=ExtResource("10_jifik")]
+final_interval_rate = 1.2
+
+[node name="ItemIcePickInBottleGenerator" parent="Items" instance=ExtResource("17_bw23q")]
+object_scene = ExtResource("20_8og16")
+generate_interval = 6.0
+
+[node name="ItemIcecoreGenerator" parent="Items" instance=ExtResource("17_bw23q")]
+object_scene = ExtResource("21_lhhxw")
+generate_interval = 10.0
+
+[node name="BehaviorSimulator" type="Node" parent="."]
+
+[node name="AnxiousCharacterBehaviorSimulator" parent="BehaviorSimulator" instance=ExtResource("21_o7do8")]
+
+[node name="Controller" type="Node" parent="."]
+
+[node name="ObjectController" parent="Controller" instance=ExtResource("22_v7p26")]
+
+[node name="Music" type="Node" parent="."]
+
+[node name="MusicManager" type="Node" parent="Music"]
+script = ExtResource("24_imd3s")
+
+[node name="SceneMoveSpeedAccelerator" parent="." instance=ExtResource("25_f4w0p")]
+
+[node name="SceneChanger" parent="." instance=ExtResource("26_uirsf")]

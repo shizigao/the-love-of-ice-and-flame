@@ -1,0 +1,60 @@
+[gd_scene load_steps=2 format=3 uid="uid://p5gyil6dn3p2"]
+
+[ext_resource type="Script" uid="uid://b81r7bdicvsmn" path="res://scripts/level/pause_interface.gd" id="1_y31h5"]
+
+[node name="PauseInterface" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_y31h5")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.23529412)
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 759.0
+offset_right = 811.0
+offset_bottom = 934.0
+theme_override_font_sizes/font_size = 128
+text = "游戏暂停"
+
+[node name="RestartButton" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 1498.0
+offset_top = 791.0
+offset_right = 2018.0
+offset_bottom = 974.0
+theme_override_font_sizes/font_size = 128
+text = "重新开始"
+
+[node name="ReturnButton" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 1480.0
+offset_top = 1200.0
+offset_right = 2000.0
+offset_bottom = 1383.0
+theme_override_font_sizes/font_size = 128
+text = "返回菜单"
+
+[node name="ContinueButton" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 1481.0
+offset_top = 366.0
+offset_right = 2001.0
+offset_bottom = 549.0
+theme_override_font_sizes/font_size = 128
+text = "继续游戏"

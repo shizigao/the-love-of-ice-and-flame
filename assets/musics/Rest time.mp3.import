@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d3mw7l7aonncj"
+path="res://.godot/imported/Rest time.mp3-eec1d3bbfed22165c264fedfc2c92c7b.mp3str"
+
+[deps]
+
+source_file="res://assets/musics/Rest time.mp3"
+dest_files=["res://.godot/imported/Rest time.mp3-eec1d3bbfed22165c264fedfc2c92c7b.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

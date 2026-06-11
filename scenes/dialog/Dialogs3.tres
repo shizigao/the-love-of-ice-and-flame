@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogGroup" load_steps=5 format=3 uid="uid://bc7bpjov1n6cb"]
+
+[ext_resource type="Script" uid="uid://dh4oayjp15q45" path="res://scripts/dialog/dialog.gd" id="1_v0o7j"]
+[ext_resource type="Script" uid="uid://b03vbtf8pcqb" path="res://scripts/dialog/dialog_group.gd" id="2_h7qmq"]
+
+[sub_resource type="Resource" id="Resource_v0o7j"]
+script = ExtResource("1_v0o7j")
+text = "感觉她有点太粘着我了。现在每天要花好多时间和她聊天，内容也都是些没什么营养的，这些时间本来可以去做更有意义的事情.......
+
+还要我不时主动和她发消息，可我没这个习惯，也没这个意愿，为什么没事情也要发消息呢？我不理解。还有关心到底是什么呢？我好像也不会关心别人，一直以来都只在意自己。
+
+啊，恋爱真的都这么难吗......"
+metadata/_custom_type_script = "uid://dh4oayjp15q45"
+
+[sub_resource type="Resource" id="Resource_h7qmq"]
+script = ExtResource("1_v0o7j")
+text = "为什么你永远都这么冷漠？我掏心掏肺地对你，一次次主动靠近，换来的只有你的无视和疏远。
+
+我真的好难过，也好生气，你明明知道我有多在意你，却偏偏用最伤人的方式对待我。
+
+难道我的情绪、我的难过，在你眼里都一文不值吗？你到底有没有真心爱过我，为什么要这么无情地把我推开！
+
+你要是再不回应我，就别怪我压力你了！"
+metadata/_custom_type_script = "uid://dh4oayjp15q45"
+
+[resource]
+script = ExtResource("2_h7qmq")
+dialog_group = Array[ExtResource("1_v0o7j")]([SubResource("Resource_v0o7j"), SubResource("Resource_h7qmq")])
+metadata/_custom_type_script = "uid://b03vbtf8pcqb"

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://p74kto8sisox"
+path="res://.godot/imported/おやすみ,Mother Goose.mp3-c81d013e734ca5998326a5f5c810a7a0.mp3str"
+
+[deps]
+
+source_file="res://assets/musics/おやすみ,Mother Goose.mp3"
+dest_files=["res://.godot/imported/おやすみ,Mother Goose.mp3-c81d013e734ca5998326a5f5c810a7a0.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0gskmmfoigx1"]
+
+[ext_resource type="Script" uid="uid://c16e8jatovhrs" path="res://two_player_mode/scenes/level/2p_game_over_ui.gd" id="1_clamk"]
+
+[node name="2pGameOverUi" type="CanvasLayer"]
+process_mode = 2
+script = ExtResource("1_clamk")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.23529412)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 1064.0
+offset_top = 342.0
+offset_right = 1576.0
+offset_bottom = 517.0
+theme_override_font_sizes/font_size = 128
+text = "游戏结束"
+
+[node name="RestartButton" type="Button" parent="."]
+offset_left = 514.0
+offset_top = 1135.0
+offset_right = 1034.0
+offset_bottom = 1318.0
+theme_override_font_sizes/font_size = 128
+text = "重新开始"
+
+[node name="ReturnButton" type="Button" parent="."]
+offset_left = 1517.0
+offset_top = 1143.0
+offset_right = 2037.0
+offset_bottom = 1326.0
+theme_override_font_sizes/font_size = 128
+text = "返回菜单"
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_left = 967.0
+offset_top = 692.0
+offset_right = 1351.0
+offset_bottom = 809.0
+theme_override_font_sizes/font_size = 96
+text = "最终得分："

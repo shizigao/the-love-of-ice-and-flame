@@ -1,0 +1,72 @@
+[gd_scene load_steps=12 format=3 uid="uid://d2dxd0swk6oan"]
+
+[ext_resource type="PackedScene" uid="uid://ctmeinjth6ion" path="res://scenes/character/abstract_character.tscn" id="1_ayxs2"]
+[ext_resource type="Script" uid="uid://p11ww4ynlqc3" path="res://scripts/character/anxious_character.gd" id="1_qihy3"]
+[ext_resource type="Texture2D" uid="uid://dub0x6bkxnhav" path="res://assets/pictures/characters/焦虑型人物动作/frame1.png" id="2_aot8h"]
+[ext_resource type="Texture2D" uid="uid://c7t0pwdli0qc1" path="res://assets/SFX/flame.png" id="3_uvk81"]
+[ext_resource type="Texture2D" uid="uid://cvjjmitsjbef7" path="res://assets/pictures/characters/焦虑型人物动作/jump2.png" id="4_22gkl"]
+[ext_resource type="Texture2D" uid="uid://cr552miexaffs" path="res://assets/pictures/characters/焦虑型人物动作/frame2.png" id="4_hupuc"]
+[ext_resource type="Texture2D" uid="uid://cb8a5hoermcwr" path="res://assets/pictures/characters/焦虑型人物动作/jump1.png" id="5_ox1ou"]
+[ext_resource type="Texture2D" uid="uid://3csvycuinusi" path="res://assets/pictures/characters/焦虑型人物动作/frame5.png" id="5_uvk81"]
+[ext_resource type="Texture2D" uid="uid://cdyidv7bc14ec" path="res://assets/pictures/characters/焦虑型人物动作/frame3.png" id="6_elwjk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dapjk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_22gkl")
+}],
+"loop": true,
+"name": &"jump_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ox1ou")
+}],
+"loop": true,
+"name": &"jump_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_aot8h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hupuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uvk81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hupuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_elwjk")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rdo8y"]
+size = Vector2(117, 334)
+
+[node name="AnxiousCharacter" instance=ExtResource("1_ayxs2")]
+scale = Vector2(0.5, 0.5)
+collision_mask = 31
+script = ExtResource("1_qihy3")
+metadata/_edit_group_ = true
+
+[node name="TrailParticles" parent="." index="0"]
+amount = 30
+texture = ExtResource("3_uvk81")
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+position = Vector2(-48, -14)
+sprite_frames = SubResource("SpriteFrames_dapjk")
+animation = &"jump_down"
+
+[node name="CollisionShape2D" parent="." index="2"]
+position = Vector2(-5.5, 11)
+shape = SubResource("RectangleShape2D_rdo8y")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://da5f4n3u2fer8"]
+
+[ext_resource type="Script" uid="uid://dnv6xccendcaw" path="res://scripts/generator/generator_accelerator.gd" id="1_gye5h"]
+
+[node name="GeneratorAccelerator" type="Node"]
+script = ExtResource("1_gye5h")

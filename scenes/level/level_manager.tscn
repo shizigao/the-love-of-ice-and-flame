@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://o6pn6flghxc4"]
+
+[ext_resource type="Script" uid="uid://dx5h4keo5ewyx" path="res://scripts/level/level_manager.gd" id="1_rxme2"]
+[ext_resource type="Texture2D" uid="uid://geujqyw4vrat" path="res://assets/pictures/UI/notice_icon.png" id="2_gos05"]
+
+[node name="LevelManager" type="Node"]
+script = ExtResource("1_rxme2")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+texture_filter = 1
+offset_right = 2560.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 32
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="Notice1" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_gos05")
+
+[node name="Notice2" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_gos05")
+
+[node name="Notice3" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_gos05")
+
+[node name="Notice4" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_gos05")
+
+[node name="Notice5" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_gos05")
+
+[node name="Notice6" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_gos05")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

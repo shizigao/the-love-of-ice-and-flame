@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://c64h8nt6ng56n"]
+
+[ext_resource type="Texture2D" uid="uid://dlysy1bwrqfnd" path="res://assets/pictures/items/health_potion.png" id="1_ee82t"]
+[ext_resource type="Script" uid="uid://csrgwjfhbo37u" path="res://scripts/items/item_health_potion.gd" id="1_mohdr"]
+[ext_resource type="PackedScene" uid="uid://ddrcidat7hauy" path="res://scenes/items/abstract_item.tscn" id="1_yu388"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wff2h"]
+size = Vector2(120, 205)
+
+[node name="ItemHealthPotion" instance=ExtResource("1_yu388")]
+script = ExtResource("1_mohdr")
+health_value = 40
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(1.390775e-06, -4.1666665)
+shape = SubResource("RectangleShape2D_wff2h")
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("1_ee82t")

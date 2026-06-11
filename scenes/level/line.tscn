@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://gnvy4ml8cdgp"]
+
+[ext_resource type="Script" uid="uid://bvg07rxqibh7v" path="res://scripts/level/line.gd" id="1_pdjlr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ce3t5"]
+size = Vector2(5353.5, 3)
+
+[node name="Line" type="StaticBody2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_pdjlr")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-397.25, 0.5)
+shape = SubResource("RectangleShape2D_ce3t5")

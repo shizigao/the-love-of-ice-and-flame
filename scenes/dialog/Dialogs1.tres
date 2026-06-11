@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogGroup" load_steps=5 format=3 uid="uid://2tsb2hh3cs7"]
+
+[ext_resource type="Script" uid="uid://dh4oayjp15q45" path="res://scripts/dialog/dialog.gd" id="1_2wi26"]
+[ext_resource type="Script" uid="uid://b03vbtf8pcqb" path="res://scripts/dialog/dialog_group.gd" id="2_ukbmp"]
+
+[sub_resource type="Resource" id="Resource_2wi26"]
+script = ExtResource("1_2wi26")
+text = "这是一段充满矛盾的爱恋。烈火与坚冰，本就水火不容，却因一场偶然，被命运牵到了一起。
+
+	他的心覆着一层坚冰，刻意回避所有情感，凡事以理性为准则，只贪恋独处的自在与安宁。
+
+	她的心燃着一团烈火，执着追寻真挚的爱意，满心渴求着温柔与热忱，一旦遭遇冷漠，便会陷入无尽的焦虑与难过。
+
+	回避型人格遇上焦虑型人格，这般截然相悖的灵魂，究竟能否相伴相守？这段故事的最终结局，将由屏幕前的你来定夺。"
+metadata/_custom_type_script = "uid://dh4oayjp15q45"
+
+[sub_resource type="Resource" id="Resource_ukbmp"]
+script = ExtResource("1_2wi26")
+text = "我是个很容易对感情患得患失的女生。别人都说我像一团火，过于热情，反而“烧伤”了许多人。为什么，只是希望一段真挚热烈的感情，我有什么错呢？
+
+偶然一次机会，我与他在草坪上相识。他的冷静与理性深深吸引了我，那是我缺少的能力。即便偶尔察觉到他习惯沉默、刻意拉开距离，面对两人之间的小矛盾，我还是满心期待，总觉得只要我多主动一点、多包容一些，我们一定能慢慢磨合好，他总会愿意向我靠近的。
+
+至少，我那时是这么天真地认为这段感情不会遭遇什么波折......."
+metadata/_custom_type_script = "uid://dh4oayjp15q45"
+
+[resource]
+script = ExtResource("2_ukbmp")
+dialog_group = Array[ExtResource("1_2wi26")]([SubResource("Resource_2wi26"), SubResource("Resource_ukbmp")])
+metadata/_custom_type_script = "uid://b03vbtf8pcqb"

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dha183eatidie"]
+
+[ext_resource type="Script" uid="uid://cupdols670j85" path="res://scripts/controller/object_controller.gd" id="1_5miwq"]
+
+[node name="ObjectController" type="Node"]
+script = ExtResource("1_5miwq")

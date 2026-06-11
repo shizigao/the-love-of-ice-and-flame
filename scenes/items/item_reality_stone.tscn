@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://cti5b3657x8uu"]
+
+[ext_resource type="PackedScene" uid="uid://ddrcidat7hauy" path="res://scenes/items/abstract_item.tscn" id="1_3vp7v"]
+[ext_resource type="Script" uid="uid://birm4ga5ddwvk" path="res://scripts/items/item_reality_stone.gd" id="2_m3bfu"]
+[ext_resource type="Texture2D" uid="uid://c7t0pwdli0qc1" path="res://assets/SFX/flame.png" id="3_lq11u"]
+[ext_resource type="Texture2D" uid="uid://dd8cuclsbmgfp" path="res://assets/pictures/items/reality_stone.png" id="3_m3bfu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lq11u"]
+radius = 50.666664
+height = 197.73059
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m8sd6"]
+lifetime_randomness = 0.3
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 59.42
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 80.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 0, 0)
+
+[node name="ItemRealityStone" instance=ExtResource("1_3vp7v")]
+script = ExtResource("2_m3bfu")
+amplitude = 20.0
+frequency = 0.5
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" parent="." index="0"]
+rotation = 0.77901465
+shape = SubResource("CapsuleShape2D_lq11u")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="1"]
+amount = 16
+texture = ExtResource("3_lq11u")
+process_material = SubResource("ParticleProcessMaterial_m8sd6")
+
+[node name="Sprite2D" parent="." index="2"]
+modulate = Color(1, 0.5803922, 0, 1)
+texture = ExtResource("3_m3bfu")

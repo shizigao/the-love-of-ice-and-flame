@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bah021y1twf5f"]
+
+[ext_resource type="Script" uid="uid://bvtesjoqx4av1" path="res://scripts/character/anxious_character_behavior_simulator.gd" id="1_qtoub"]
+
+[node name="AnxiousCharacterBehaviorSimulator" type="Node"]
+script = ExtResource("1_qtoub")
+
+[node name="EnergyTimer" type="Timer" parent="."]

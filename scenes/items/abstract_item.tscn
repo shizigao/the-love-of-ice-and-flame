@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddrcidat7hauy"]
+
+[ext_resource type="Script" uid="uid://c4i7f33hba27b" path="res://scripts/items/abstract_item.gd" id="1_v50e8"]
+
+[node name="AbstractItem" type="Area2D" groups=["items"]]
+scale = Vector2(0.6, 0.6)
+collision_layer = 16
+script = ExtResource("1_v50e8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,86 @@
+[gd_scene load_steps=2 format=3 uid="uid://boi30b83v28ow"]
+
+[ext_resource type="Script" uid="uid://cpuqkw6omv5vx" path="res://scripts/endings/ending_1.gd" id="1_0e5l0"]
+
+[node name="Ending1" type="Node2D"]
+script = ExtResource("1_0e5l0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12347304, 0.12347304, 0.12347304, 1)
+
+[node name="Title" type="Label" parent="CanvasLayer"]
+offset_left = 927.0
+offset_top = 81.0
+offset_right = 1666.0
+offset_bottom = 478.0
+theme_override_font_sizes/font_size = 256
+text = "Ending 1"
+
+[node name="text" type="Label" parent="CanvasLayer"]
+offset_left = 274.0
+offset_top = 444.0
+offset_right = 2322.0
+offset_bottom = 883.0
+theme_override_font_sizes/font_size = 128
+text = "感情之路曲折坎坷，两人始终无法跨越矛盾，
+争吵不断，渐行渐远，最终分道扬镳。"
+
+[node name="BadEnding" type="Label" parent="CanvasLayer"]
+offset_left = 1721.0
+offset_top = 1288.0
+offset_right = 2520.0
+offset_bottom = 1553.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "Bad Ending"
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+offset_left = 974.0
+offset_top = 1338.0
+offset_right = 1596.0
+offset_bottom = 1501.0
+theme_override_font_sizes/font_size = 128
+text = "从头重新开始"
+
+[node name="Button2" type="Button" parent="CanvasLayer"]
+offset_left = 125.0
+offset_top = 1336.0
+offset_right = 850.0
+offset_bottom = 1499.0
+theme_override_font_sizes/font_size = 128
+text = "从本关重新开始
+"
+
+[node name="TIPS" type="Label" parent="CanvasLayer"]
+visible = false
+offset_left = 177.0
+offset_top = 967.0
+offset_right = 2387.0
+offset_bottom = 1207.0
+theme_override_colors/font_color = Color(1, 0.45490196, 0.2509804, 1)
+theme_override_font_sizes/font_size = 64
+text = "TIPS:
+上一个场景中你似乎使用了很多次“热情”技能，这会导致回避型的他在对应时间点受到伤害。
+ 或许重头来一次，少使用“热情”技能吧"
+
+[node name="TIPS2" type="Label" parent="CanvasLayer"]
+visible = false
+offset_left = 177.0
+offset_top = 967.0
+offset_right = 2387.0
+offset_bottom = 1207.0
+theme_override_colors/font_color = Color(1, 0.45490196, 0.2509804, 1)
+theme_override_font_sizes/font_size = 64
+text = "TIPS:
+看来你并没有拾取到足够的“现石”。虽然面对现实会带给她一时的痛苦，但却能长远地解决她的心急
+尝试去拾取更多现石吧"
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_button_2_pressed"]

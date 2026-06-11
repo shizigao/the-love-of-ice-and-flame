@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogGroup" load_steps=3 format=3 uid="uid://by7g6uco5ev0s"]
+
+[ext_resource type="Script" uid="uid://dh4oayjp15q45" path="res://scripts/dialog/dialog.gd" id="1_81y77"]
+[ext_resource type="Script" uid="uid://b03vbtf8pcqb" path="res://scripts/dialog/dialog_group.gd" id="2_dgerp"]
+
+[resource]
+script = ExtResource("2_dgerp")
+metadata/_custom_type_script = "uid://b03vbtf8pcqb"

@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://c08ugvyete4hi"]
+
+[ext_resource type="PackedScene" uid="uid://1kegldx2w0j2" path="res://scenes/generator/object_generator.tscn" id="1_cafms"]
+[ext_resource type="Script" uid="uid://dukqoxko0mfu4" path="res://scripts/generator/item_generator.gd" id="2_a8rwf"]
+
+[node name="ItemGenerator" instance=ExtResource("1_cafms")]
+script = ExtResource("2_a8rwf")

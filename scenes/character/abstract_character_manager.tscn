@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://cag0jknyg51cw"]
+
+[ext_resource type="Script" uid="uid://cjyl25p5grc21" path="res://scripts/character/abstract_character_manager.gd" id="1_f075j"]
+[ext_resource type="Shader" uid="uid://bvsjrl07iidnm" path="res://shader/get_hurt.gdshader" id="2_iyydd"]
+[ext_resource type="PackedScene" uid="uid://bilajdd62gvbw" path="res://scenes/character/character_manager_sfx_manager.tscn" id="2_ys5gb"]
+[ext_resource type="PackedScene" uid="uid://lf2tbdarj0x8" path="res://scenes/SFX/cloud_particles.tscn" id="3_v4mq2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8xl2d"]
+shader = ExtResource("2_iyydd")
+shader_parameter/hit_intensity = 0.0
+shader_parameter/hit_color = Color(1, 0, 0, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y3m7l"]
+shader = ExtResource("2_iyydd")
+shader_parameter/hit_intensity = 0.0
+shader_parameter/hit_color = Color(0, 1, 0, 0.5019608)
+
+[node name="AbstractCharacterManager" type="Node"]
+script = ExtResource("1_f075j")
+red_material = SubResource("ShaderMaterial_8xl2d")
+green_material = SubResource("ShaderMaterial_y3m7l")
+
+[node name="HPLossTimer" type="Timer" parent="."]
+
+[node name="EnergyRecoveryTimer" type="Timer" parent="."]
+
+[node name="ChangeLineCooldownTimer" type="Timer" parent="."]
+
+[node name="AbilityCooldownTimer" type="Timer" parent="."]
+
+[node name="Ability2CooldownTimer" type="Timer" parent="."]
+
+[node name="InvincibleTimer" type="Timer" parent="."]
+
+[node name="Ability3CooldownTimer" type="Timer" parent="."]
+
+[node name="CharacterManagerSFXManager" parent="." instance=ExtResource("2_ys5gb")]
+
+[node name="CloudParticles" parent="." instance=ExtResource("3_v4mq2")]
+
+[node name="CloudParticles2" parent="." instance=ExtResource("3_v4mq2")]
+
+[connection signal="timeout" from="HPLossTimer" to="." method="_on_hp_loss_timer_timeout"]
+[connection signal="timeout" from="EnergyRecoveryTimer" to="." method="_on_energy_recovery_timer_timeout"]

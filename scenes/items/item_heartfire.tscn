@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://xinhmvh82rf7"]
+
+[ext_resource type="PackedScene" uid="uid://ddrcidat7hauy" path="res://scenes/items/abstract_item.tscn" id="1_4lbp6"]
+[ext_resource type="Script" uid="uid://dvmgx1jgolr6h" path="res://scripts/items/item_heartfire.gd" id="2_utl5b"]
+[ext_resource type="Texture2D" uid="uid://db8gug2gpr2gv" path="res://assets/pictures/items/heartfire.png" id="3_utl5b"]
+[ext_resource type="Texture2D" uid="uid://cd7plf7kmyveq" path="res://assets/SFX/heart_sfx.png" id="3_yhmnv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yhmnv"]
+radius = 127.35176
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ecfv"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 59.42
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 140.0
+initial_velocity_max = 140.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.39999998
+scale_max = 0.59999996
+
+[node name="ItemHeartfire" instance=ExtResource("1_4lbp6")]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("2_utl5b")
+amplitude = 20.0
+frequency = 0.5
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(-0.66666675, -55.16667)
+shape = SubResource("CircleShape2D_yhmnv")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="1"]
+texture = ExtResource("3_yhmnv")
+process_material = SubResource("ParticleProcessMaterial_8ecfv")
+
+[node name="Sprite2D" parent="." index="2"]
+position = Vector2(0, -70)
+texture = ExtResource("3_utl5b")

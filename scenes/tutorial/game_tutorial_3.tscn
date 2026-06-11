@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://cdgt6i1epg0g5"]
+
+[ext_resource type="Script" uid="uid://dt2qafe2wbnkp" path="res://scripts/tutorial/game_tutorial_1.gd" id="1_yga8y"]
+[ext_resource type="Texture2D" uid="uid://c5uo4cmwocrye" path="res://assets/游戏说明/8.png" id="2_227lw"]
+[ext_resource type="Texture2D" uid="uid://bv6lvoyjawxex" path="res://assets/游戏说明/9.png" id="3_yga8y"]
+[ext_resource type="Texture2D" uid="uid://do74qke0wk223" path="res://assets/游戏说明/10.png" id="4_cmhhs"]
+[ext_resource type="Texture2D" uid="uid://cpltbmpst3aka" path="res://assets/游戏说明/11.png" id="5_qssos"]
+
+[node name="GameTutorial3" type="Node2D" node_paths=PackedStringArray("tutorial_array")]
+script = ExtResource("1_yga8y")
+tutorial_array = [NodePath("Tutorial1/TextureRect"), NodePath("Tutorial2/TextureRect"), NodePath("Tutorial3/TextureRect"), NodePath("Tutorial4/TextureRect")]
+next_scene_path = "res://scenes/level/game_scene_3.tscn"
+
+[node name="Tutorial1" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial1"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_227lw")
+
+[node name="Tutorial2" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial2"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_yga8y")
+
+[node name="Tutorial3" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial3"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_cmhhs")
+
+[node name="Tutorial4" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial4"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_qssos")

@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://c8rs4aic1qf2k"]
+
+[ext_resource type="Script" uid="uid://bbmjpn68loy0k" path="res://scripts/UI/abstact_bar_ui.gd" id="1_5cu2q"]
+[ext_resource type="Texture2D" uid="uid://ckpseyupdajt0" path="res://assets/pictures/health_bar/health_bar_background.png" id="3_1bpte"]
+
+[sub_resource type="Gradient" id="Gradient_mmvef"]
+colors = PackedColorArray(0.23633403, 0.2363343, 0.23633412, 1, 0.22670749, 0.22670749, 0.22670746, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5cu2q"]
+gradient = SubResource("Gradient_mmvef")
+width = 1200
+height = 215
+
+[sub_resource type="Gradient" id="Gradient_g3pbv"]
+colors = PackedColorArray(0, 0.8, 1, 1, 0, 0.31764707, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1bpte"]
+gradient = SubResource("Gradient_g3pbv")
+width = 1200
+height = 215
+
+[node name="AbstactBarUI" type="Node2D"]
+scale = Vector2(0.8, 0.6)
+script = ExtResource("1_5cu2q")
+
+[node name="Red" type="TextureProgressBar" parent="."]
+offset_left = 18.75
+offset_top = 5.0
+offset_right = 1236.75
+offset_bottom = 243.00003
+step = -1.0
+value = 100.0
+texture_progress = SubResource("GradientTexture2D_5cu2q")
+
+[node name="Green" type="TextureProgressBar" parent="."]
+offset_left = 22.5
+offset_top = 5.000021
+offset_right = 1222.5
+offset_bottom = 220.00002
+step = -1.0
+value = 100.0
+texture_progress = SubResource("GradientTexture2D_1bpte")
+
+[node name="Backgrund" type="Sprite2D" parent="."]
+position = Vector2(621, 119)
+texture = ExtResource("3_1bpte")

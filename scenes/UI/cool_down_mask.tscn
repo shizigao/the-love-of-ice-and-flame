@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bd0yq0uvgtnou"]
+
+[ext_resource type="Script" uid="uid://b8gua74724a2d" path="res://scripts/UI/cool_down_mask.gd" id="1_jp46j"]
+[ext_resource type="Texture2D" uid="uid://6h5wnjh6hhxk" path="res://assets/pictures/UI/white_circle.png" id="1_m10fn"]
+
+[node name="CoolDownMask" type="TextureProgressBar"]
+value = 60.0
+texture_progress = ExtResource("1_m10fn")
+script = ExtResource("1_jp46j")

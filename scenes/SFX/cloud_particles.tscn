@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://lf2tbdarj0x8"]
+
+[ext_resource type="Texture2D" uid="uid://dlv3kepwlkq1s" path="res://assets/SFX/cloud.png" id="1_o0o2r"]
+
+[sub_resource type="Curve" id="Curve_qd1l8"]
+_data = [Vector2(0, 0.5147242), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rhuhx"]
+curve = SubResource("Curve_qd1l8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_frglo"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 0, 0)
+damping_min = 100.00001
+damping_max = 100.00001
+scale_min = 0.59999996
+scale_max = 1.4
+alpha_curve = SubResource("CurveTexture_rhuhx")
+
+[node name="CloudParticles" type="GPUParticles2D"]
+emitting = false
+amount = 12
+texture = ExtResource("1_o0o2r")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_frglo")

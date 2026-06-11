@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://ctmeinjth6ion"]
+
+[ext_resource type="Texture2D" uid="uid://lslpt8x2tpg8" path="res://assets/pictures/characters/sprint/sprint_picture.png" id="2_243il"]
+[ext_resource type="PackedScene" uid="uid://ck3ncv0gewjvr" path="res://scenes/SFX/trail_particles.tscn" id="2_cs6jd"]
+[ext_resource type="Script" uid="uid://b2u0e7tnqlytv" path="res://scripts/character/abstract_character.gd" id="2_yvbqg"]
+[ext_resource type="Shader" uid="uid://bvsjrl07iidnm" path="res://shader/get_hurt.gdshader" id="3_cs6jd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cs6jd"]
+shader = ExtResource("3_cs6jd")
+shader_parameter/hit_intensity = 0.0
+shader_parameter/hit_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yvbqg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_243il")
+}],
+"loop": true,
+"name": &"sprint",
+"speed": 5.0
+}]
+
+[node name="AbstractCharacter" type="CharacterBody2D"]
+script = ExtResource("2_yvbqg")
+
+[node name="TrailParticles" parent="." instance=ExtResource("2_cs6jd")]
+position = Vector2(1, -1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_cs6jd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="SprintSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-144.99997, -1.0000007)
+rotation = 3.1407692
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_yvbqg")
+animation = &"sprint"
+frame_progress = 0.5164704
+
+[node name="RunningSFXPlayer" type="AudioStreamPlayer" parent="."]

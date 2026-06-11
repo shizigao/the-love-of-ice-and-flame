@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://syds3svt1851"]
+
+[ext_resource type="PackedScene" uid="uid://dyo8v41ecjv1u" path="res://scenes/obstacle/abstract_obstacle.tscn" id="1_aso02"]
+[ext_resource type="Script" uid="uid://cevx013r7jmlt" path="res://scripts/obstacle/obstacle_flame.gd" id="1_cu1y6"]
+[ext_resource type="Texture2D" uid="uid://bbxk7nl3b1rv5" path="res://assets/pictures/obstacle/obstacle_flame.png" id="1_edhhs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aso02"]
+radius = 98.12747
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r2b3c"]
+size = Vector2(6, 5)
+
+[node name="ObstacleFlame" instance=ExtResource("1_aso02")]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_cu1y6")
+
+[node name="Area2D" parent="." index="0"]
+position = Vector2(0, 14.999998)
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(-2.0000002, -44.750015)
+shape = SubResource("CircleShape2D_aso02")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(2, 59.5)
+shape = SubResource("RectangleShape2D_r2b3c")
+
+[node name="Sprite2D" parent="." index="2"]
+position = Vector2(0, -57.50004)
+texture = ExtResource("1_edhhs")

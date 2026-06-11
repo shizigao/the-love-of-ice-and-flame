@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://df5tt6666sb82"]
+
+[ext_resource type="Script" uid="uid://bh6sy0btt37i1" path="res://scripts/level/timestamp_recorder.gd" id="1_qyb0i"]
+
+[node name="TimestampRecorder" type="Node"]
+script = ExtResource("1_qyb0i")

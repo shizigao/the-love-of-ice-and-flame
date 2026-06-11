@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://68rqw1sei885"]
+
+[ext_resource type="Texture2D" uid="uid://36ewerridu1m" path="res://assets/pictures/obstacle/obstacle_ice_pick.png" id="1_gboxi"]
+[ext_resource type="PackedScene" uid="uid://dyo8v41ecjv1u" path="res://scenes/obstacle/abstract_obstacle.tscn" id="1_wdgjc"]
+[ext_resource type="Script" uid="uid://dvkpp7tjurqxh" path="res://scripts/obstacle/obstacle_ice_pick.gd" id="1_ywdcx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yapje"]
+size = Vector2(385.00003, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51e7i"]
+size = Vector2(346, 39)
+
+[node name="ObstacleIcePick" instance=ExtResource("1_wdgjc")]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("1_ywdcx")
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(-1.4999847, 15)
+shape = SubResource("RectangleShape2D_yapje")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(4, -19.5)
+shape = SubResource("RectangleShape2D_51e7i")
+
+[node name="Sprite2D" parent="." index="2"]
+rotation = 1.5707964
+texture = ExtResource("1_gboxi")

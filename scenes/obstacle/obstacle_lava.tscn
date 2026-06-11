@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8qsojsv88igs"]
+
+[ext_resource type="PackedScene" uid="uid://dyo8v41ecjv1u" path="res://scenes/obstacle/abstract_obstacle.tscn" id="1_lbf2b"]
+[ext_resource type="Script" uid="uid://dtypj7kckfbqd" path="res://scripts/obstacle/obstacle_lava.gd" id="2_m4i07"]
+[ext_resource type="Texture2D" uid="uid://d3xhy53cdyqj8" path="res://assets/pictures/obstacle/lava.png" id="3_ke1ac"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l74ft"]
+radius = 173.2906
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ihp2x"]
+
+[node name="ObstacleLava" instance=ExtResource("1_lbf2b")]
+position = Vector2(0, -2)
+script = ExtResource("2_m4i07")
+
+[node name="Area2D" parent="." index="0"]
+position = Vector2(-21, -41)
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(18.749989, -69.25)
+shape = SubResource("CircleShape2D_l74ft")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("CircleShape2D_ihp2x")
+
+[node name="Sprite2D" parent="." index="2"]
+position = Vector2(0, -108)
+texture = ExtResource("3_ke1ac")

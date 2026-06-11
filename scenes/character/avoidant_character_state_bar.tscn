@@ -1,0 +1,77 @@
+[gd_scene load_steps=8 format=3 uid="uid://bf5r8g0e4bcai"]
+
+[ext_resource type="PackedScene" uid="uid://bjoolu3luir5h" path="res://scenes/character/abstract_character_state_bar.tscn" id="1_0hebi"]
+[ext_resource type="Script" uid="uid://x0764dwft52x" path="res://scripts/character/avoidant_character_state_bar.gd" id="1_1gb57"]
+[ext_resource type="Texture2D" uid="uid://bkoauu6ld8hm0" path="res://assets/pictures/items/ice_pick_bottle.png" id="3_m7hus"]
+[ext_resource type="Texture2D" uid="uid://dc0mmdep75xt8" path="res://assets/pictures/items/ice_core.png" id="4_uf1jt"]
+[ext_resource type="PackedScene" uid="uid://biwn7p2quju17" path="res://scenes/UI/frozen_bar_ui.tscn" id="5_uf1jt"]
+[ext_resource type="Texture2D" uid="uid://6h5wnjh6hhxk" path="res://assets/pictures/UI/white_circle.png" id="6_r4pi3"]
+[ext_resource type="Script" uid="uid://b8gua74724a2d" path="res://scripts/UI/cool_down_mask.gd" id="7_508jf"]
+
+[node name="AvoidantCharacterStateBar" instance=ExtResource("1_0hebi")]
+script = ExtResource("1_1gb57")
+enable_frozen_bar = true
+
+[node name="Ability2Icon" parent="." index="1"]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_m7hus")
+
+[node name="Ability3Icon" parent="." index="3"]
+offset_left = 155.0
+offset_top = 223.0
+offset_right = 411.0
+offset_bottom = 479.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_uf1jt")
+
+[node name="FrozenBar" type="ProgressBar" parent="." index="6"]
+visible = false
+offset_left = 660.0
+offset_top = 171.0
+offset_right = 1067.0
+offset_bottom = 227.0
+
+[node name="FrozenBarUI" parent="." index="8" instance=ExtResource("5_uf1jt")]
+position = Vector2(618, 146)
+scale = Vector2(0.3, 0.375)
+
+[node name="CooldownMasks" type="Node2D" parent="." index="9"]
+
+[node name="CooldownMask1" type="TextureProgressBar" parent="CooldownMasks" index="0"]
+offset_left = 511.0
+offset_top = 169.0
+offset_right = 865.0
+offset_bottom = 527.0
+scale = Vector2(0.3, 0.3)
+value = 100.0
+texture_progress = ExtResource("6_r4pi3")
+script = ExtResource("7_508jf")
+mask_size_ratio = 0.3
+metadata/_custom_type_script = "uid://b8gua74724a2d"
+metadata/_edit_use_anchors_ = true
+
+[node name="CooldownMask2" type="TextureProgressBar" parent="CooldownMasks" index="1"]
+offset_left = 6.0
+offset_top = 285.0
+offset_right = 360.0
+offset_bottom = 643.0
+scale = Vector2(0.35, 0.35)
+value = 100.0
+texture_progress = ExtResource("6_r4pi3")
+script = ExtResource("7_508jf")
+mask_size_ratio = 0.35
+metadata/_custom_type_script = "uid://b8gua74724a2d"
+metadata/_edit_use_anchors_ = true
+
+[node name="CooldownMask3" type="TextureProgressBar" parent="CooldownMasks" index="2"]
+offset_left = 143.0
+offset_top = 288.0
+offset_right = 497.00003
+offset_bottom = 646.0
+scale = Vector2(0.35, 0.35)
+value = 100.0
+texture_progress = ExtResource("6_r4pi3")
+script = ExtResource("7_508jf")
+mask_size_ratio = 0.35
+metadata/_custom_type_script = "uid://b8gua74724a2d"
+metadata/_edit_use_anchors_ = true

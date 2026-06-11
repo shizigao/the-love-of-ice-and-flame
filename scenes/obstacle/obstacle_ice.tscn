@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://bu8uja7ehe56e"]
+
+[ext_resource type="Texture2D" uid="uid://dcfvo11mjl7wr" path="res://assets/pictures/obstacle/obstacle_ice.png" id="1_emf26"]
+[ext_resource type="Script" uid="uid://ccncjpkniq54s" path="res://scripts/obstacle/obstacle_ice.gd" id="1_o5nut"]
+[ext_resource type="PackedScene" uid="uid://dyo8v41ecjv1u" path="res://scenes/obstacle/abstract_obstacle.tscn" id="1_vyskg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0pxp"]
+size = Vector2(1075, 656.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ysf66"]
+size = Vector2(950, 398.12506)
+
+[node name="ObstacleIce" instance=ExtResource("1_vyskg")]
+scale = Vector2(0.16, 0.16)
+script = ExtResource("1_o5nut")
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(31.249977, 46.875)
+shape = SubResource("RectangleShape2D_y0pxp")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(37.5, -175.93747)
+shape = SubResource("RectangleShape2D_ysf66")
+
+[node name="Sprite2D" parent="." index="2"]
+texture = ExtResource("1_emf26")

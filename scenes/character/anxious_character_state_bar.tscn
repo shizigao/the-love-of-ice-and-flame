@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=3 uid="uid://ducbxu4ieaiof"]
+
+[ext_resource type="PackedScene" uid="uid://bjoolu3luir5h" path="res://scenes/character/abstract_character_state_bar.tscn" id="1_4r4tb"]
+[ext_resource type="Script" uid="uid://ncbwr1tu3xmu" path="res://scripts/character/anxious_character_state_bar.gd" id="1_lm8ay"]
+[ext_resource type="Texture2D" uid="uid://bcq02xbolrham" path="res://assets/pictures/items/fireball_bottle.png" id="3_h0xnx"]
+[ext_resource type="Script" uid="uid://b8gua74724a2d" path="res://scripts/UI/cool_down_mask.gd" id="3_i237k"]
+[ext_resource type="Texture2D" uid="uid://6h5wnjh6hhxk" path="res://assets/pictures/UI/white_circle.png" id="4_7g4ni"]
+[ext_resource type="Texture2D" uid="uid://dd8cuclsbmgfp" path="res://assets/pictures/items/reality_stone.png" id="4_m76oh"]
+[ext_resource type="Texture2D" uid="uid://bi633q0qvy1ug" path="res://assets/pictures/items/fire_core.png" id="5_54fhn"]
+
+[node name="AnxiousCharacterStateBar" instance=ExtResource("1_4r4tb")]
+script = ExtResource("1_lm8ay")
+enable_reality_stone = true
+reality_stone_icon_position = Vector2(240, 250)
+reality_stone_label_position = Vector2(160, 330)
+
+[node name="Ability2Icon" parent="." index="1"]
+texture = ExtResource("3_h0xnx")
+
+[node name="Ability2Label" parent="." index="2"]
+offset_left = -107.0
+offset_top = 291.0
+offset_right = 150.0
+offset_bottom = 379.0
+
+[node name="Ability3Icon" parent="." index="3"]
+offset_left = 133.99998
+offset_top = 213.00002
+offset_right = 390.0
+offset_bottom = 469.00006
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_54fhn")
+
+[node name="RealityStoneIcon" type="TextureRect" parent="." index="4"]
+modulate = Color(1, 1, 1, 0.5882353)
+offset_left = 304.0
+offset_top = 208.0
+offset_right = 560.0
+offset_bottom = 464.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_m76oh")
+
+[node name="RealityStoneLabel" type="Label" parent="." index="5"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+
+[node name="CooldownMasks" type="Node2D" parent="." index="9"]
+
+[node name="CooldownMask1" type="TextureProgressBar" parent="CooldownMasks" index="0"]
+offset_left = 636.0
+offset_top = 189.0
+offset_right = 990.0
+offset_bottom = 547.0
+scale = Vector2(0.3, 0.3)
+value = 100.0
+texture_progress = ExtResource("4_7g4ni")
+script = ExtResource("3_i237k")
+mask_size_ratio = 0.3
+metadata/_custom_type_script = "uid://b8gua74724a2d"
+
+[node name="CooldownMask2" type="TextureProgressBar" parent="CooldownMasks" index="1"]
+offset_left = 6.0
+offset_top = 285.0
+offset_right = 360.0
+offset_bottom = 643.0
+scale = Vector2(0.35, 0.35)
+value = 100.0
+texture_progress = ExtResource("4_7g4ni")
+script = ExtResource("3_i237k")
+mask_size_ratio = 0.35
+metadata/_custom_type_script = "uid://b8gua74724a2d"
+
+[node name="CooldownMask3" type="TextureProgressBar" parent="CooldownMasks" index="2"]
+offset_left = 143.0
+offset_top = 288.0
+offset_right = 497.0
+offset_bottom = 646.0
+scale = Vector2(0.35, 0.35)
+value = 100.0
+texture_progress = ExtResource("4_7g4ni")
+script = ExtResource("3_i237k")
+mask_size_ratio = 0.35
+metadata/_custom_type_script = "uid://b8gua74724a2d"

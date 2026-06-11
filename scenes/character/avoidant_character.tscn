@@ -1,0 +1,104 @@
+[gd_scene load_steps=15 format=3 uid="uid://b6ixawtqjcbq2"]
+
+[ext_resource type="Script" uid="uid://dwlgoyldm2y3g" path="res://scripts/character/avoidant_character.gd" id="1_qbdd1"]
+[ext_resource type="PackedScene" uid="uid://ctmeinjth6ion" path="res://scenes/character/abstract_character.tscn" id="1_wjp8c"]
+[ext_resource type="Texture2D" uid="uid://dsp3lgu6e00pu" path="res://assets/SFX/snow.png" id="3_efbwr"]
+[ext_resource type="Texture2D" uid="uid://be81y55tvagur" path="res://assets/pictures/characters/回避型人物动作/jump2.png" id="4_1k0hf"]
+[ext_resource type="Texture2D" uid="uid://cc5u8q64yhhm8" path="res://assets/pictures/characters/ice_shield/ice_shield.png" id="4_l8qvl"]
+[ext_resource type="Texture2D" uid="uid://cw75qjonm7w1d" path="res://assets/pictures/characters/回避型人物动作/run_1.png" id="4_rmukw"]
+[ext_resource type="Texture2D" uid="uid://ckbaexprnfmde" path="res://assets/pictures/characters/回避型人物动作/run_3.png" id="5_cy30h"]
+[ext_resource type="Texture2D" uid="uid://c8ftqkftuic7j" path="res://assets/pictures/characters/回避型人物动作/jump1.png" id="5_v47gq"]
+[ext_resource type="Texture2D" uid="uid://kakhom8kbww8" path="res://assets/pictures/characters/回避型人物动作/run_2.png" id="6_2poko"]
+[ext_resource type="Texture2D" uid="uid://e7ikhyopl7o3" path="res://assets/pictures/characters/回避型人物动作/jump4.png" id="6_3qjaj"]
+[ext_resource type="Texture2D" uid="uid://d4lh7s315r72o" path="res://assets/pictures/characters/回避型人物动作/run_4.png" id="7_1k0hf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l8qvl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_1k0hf")
+}],
+"loop": true,
+"name": &"jump_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_v47gq")
+}],
+"loop": true,
+"name": &"jump_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_3qjaj")
+}],
+"loop": true,
+"name": &"land",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_rmukw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cy30h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2poko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2poko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1k0hf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rmukw")
+}],
+"loop": true,
+"name": &"run",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efbwr"]
+size = Vector2(150, 334)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_efbwr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_l8qvl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AvoidantCharacter" instance=ExtResource("1_wjp8c")]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_qbdd1")
+
+[node name="TrailParticles" parent="." index="0"]
+amount = 30
+texture = ExtResource("3_efbwr")
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+position = Vector2(-34, 6)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_l8qvl")
+animation = &"land"
+frame_progress = 0.042387094
+
+[node name="CollisionShape2D" parent="." index="2"]
+position = Vector2(-1, 9)
+shape = SubResource("RectangleShape2D_efbwr")
+
+[node name="IceShield" type="AnimatedSprite2D" parent="." index="3"]
+visible = false
+modulate = Color(1, 1, 1, 0.5764706)
+sprite_frames = SubResource("SpriteFrames_efbwr")
+
+[node name="SprintSprite" parent="." index="4"]
+visible = false

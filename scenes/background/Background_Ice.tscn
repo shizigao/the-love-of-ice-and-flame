@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dl4fdtejqqljw"]
+
+[ext_resource type="Script" uid="uid://ov7oi26rdx5b" path="res://scripts/background/background_ice.gd" id="1_3cnng"]
+[ext_resource type="Texture2D" uid="uid://bjaf1f5lb7wm0" path="res://assets/pictures/background/snow_ground.png" id="2_3cnng"]
+
+[node name="BackgroundIce" type="Parallax2D"]
+repeat_size = Vector2(3800, 0)
+script = ExtResource("1_3cnng")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -3.0
+offset_top = -12.0
+offset_right = 2563.0
+offset_bottom = 1608.0
+
+[node name="SnowGround" type="Sprite2D" parent="."]
+position = Vector2(1800, 804)
+scale = Vector2(1.725849, 2.590836)
+texture = ExtResource("2_3cnng")

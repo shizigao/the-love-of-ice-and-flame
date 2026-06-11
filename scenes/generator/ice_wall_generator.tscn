@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://2t4r2gdncl05"]
+
+[ext_resource type="PackedScene" uid="uid://c08ugvyete4hi" path="res://scenes/generator/item_generator.tscn" id="1_al33n"]
+[ext_resource type="Script" uid="uid://b6u1oq82esde5" path="res://scripts/generator/ice_wall_generator.gd" id="2_kiyyb"]
+
+[node name="IceWallGenerator" instance=ExtResource("1_al33n")]
+script = ExtResource("2_kiyyb")

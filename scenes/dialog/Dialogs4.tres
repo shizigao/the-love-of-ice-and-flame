@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DialogGroup" load_steps=5 format=3 uid="uid://brwau41ip8rwt"]
+
+[ext_resource type="Script" uid="uid://dh4oayjp15q45" path="res://scripts/dialog/dialog.gd" id="1_23l1c"]
+[ext_resource type="Script" uid="uid://b03vbtf8pcqb" path="res://scripts/dialog/dialog_group.gd" id="2_0vlv5"]
+
+[sub_resource type="Resource" id="Resource_23l1c"]
+script = ExtResource("1_23l1c")
+text = "为什么，为什么你要逃避我。我就只是想要你多关心我，在意我，为什么你要那么绝情！"
+metadata/_custom_type_script = "uid://dh4oayjp15q45"
+
+[sub_resource type="Resource" id="Resource_0vlv5"]
+script = ExtResource("1_23l1c")
+text = "不要再压力我了，求你了，我不懂感情，不知道怎么回应你，为什么你还是一直责怪我.......
+
+很多问题为什么我提出了解决方法，你还是要发脾气。我想不出解决方法，你为什么也要怪我，我真的不知道怎么解决.......
+
+好难，好难受。要不，还是继续逃避吧......"
+metadata/_custom_type_script = "uid://dh4oayjp15q45"
+
+[resource]
+script = ExtResource("2_0vlv5")
+dialog_group = Array[ExtResource("1_23l1c")]([SubResource("Resource_23l1c"), SubResource("Resource_0vlv5")])
+metadata/_custom_type_script = "uid://b03vbtf8pcqb"

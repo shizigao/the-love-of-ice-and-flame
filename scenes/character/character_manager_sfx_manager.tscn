@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bilajdd62gvbw"]
+
+[ext_resource type="Script" uid="uid://dmeif6s1t421y" path="res://scripts/character/character_manager_sfx_manager.gd" id="1_1e3dj"]
+
+[node name="CharacterManagerSFXManager" type="Node"]
+script = ExtResource("1_1e3dj")

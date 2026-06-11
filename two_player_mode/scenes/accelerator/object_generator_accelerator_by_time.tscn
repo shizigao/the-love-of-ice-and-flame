@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d36ekx8ulc7uw"]
+
+[ext_resource type="Script" uid="uid://dy4nwywvuusrn" path="res://two_player_mode/scenes/accelerator/object_generator_accelerator_by_time.gd" id="1_nidim"]
+
+[node name="ObjectGeneratorAcceleratorByTime" type="Node"]
+script = ExtResource("1_nidim")

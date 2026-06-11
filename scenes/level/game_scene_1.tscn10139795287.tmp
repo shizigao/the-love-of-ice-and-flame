@@ -1,0 +1,111 @@
+[gd_scene load_steps=18 format=3 uid="uid://dlgklsa3iyd7"]
+
+[ext_resource type="Texture2D" uid="uid://bsn8u8q68s02x" path="res://assets/pictures/background/game_scene_background_1.png" id="1_hggmf"]
+[ext_resource type="PackedScene" uid="uid://ducbxu4ieaiof" path="res://scenes/character/anxious_character_state_bar.tscn" id="2_wtwul"]
+[ext_resource type="PackedScene" uid="uid://gnvy4ml8cdgp" path="res://scenes/level/line.tscn" id="3_0qvsr"]
+[ext_resource type="PackedScene" uid="uid://d2dxd0swk6oan" path="res://scenes/character/anxious_character.tscn" id="4_5rdio"]
+[ext_resource type="PackedScene" uid="uid://dlci2wysxuv33" path="res://scenes/character/anxious_character_manager.tscn" id="4_t203h"]
+[ext_resource type="PackedScene" uid="uid://dahjelqj26dlq" path="res://scenes/ability/ability_fireball.tscn" id="5_t203h"]
+[ext_resource type="PackedScene" uid="uid://b6cl3ivpumfu8" path="res://scenes/level/gameover_ui.tscn" id="6_nrj5r"]
+[ext_resource type="PackedScene" uid="uid://d071lqld24ayk" path="res://scenes/generator/obstacle_generator.tscn" id="8_nrj5r"]
+[ext_resource type="PackedScene" uid="uid://bu8uja7ehe56e" path="res://scenes/obstacle/obstacle_ice.tscn" id="8_ttx1g"]
+[ext_resource type="PackedScene" uid="uid://tm18labs7xq5" path="res://scenes/obstacle/obstacle_controller.tscn" id="9_kuehh"]
+[ext_resource type="PackedScene" uid="uid://68rqw1sei885" path="res://scenes/obstacle/obstacle_ice_pick.tscn" id="9_wtwul"]
+[ext_resource type="PackedScene" uid="uid://o6pn6flghxc4" path="res://scenes/level/level_state_ui.tscn" id="10_0mcx1"]
+[ext_resource type="PackedScene" uid="uid://c64h8nt6ng56n" path="res://scenes/items/item_health_potion.tscn" id="10_0qvsr"]
+[ext_resource type="PackedScene" uid="uid://c08ugvyete4hi" path="res://scenes/generator/item_generator.tscn" id="12_1h53p"]
+[ext_resource type="PackedScene" uid="uid://6u3cowgqlop3" path="res://scenes/level/object_detector.tscn" id="13_5rdio"]
+[ext_resource type="PackedScene" uid="uid://cti5b3657x8uu" path="res://scenes/items/item_reality_stone.tscn" id="15_ttx1g"]
+[ext_resource type="PackedScene" uid="uid://yb7ft4ilx8gf" path="res://scenes/items/item_fireball_in_bottle.tscn" id="16_1h53p"]
+
+[node name="GameScene1" type="Node"]
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 127.0
+offset_right = 6.0
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_hggmf")
+expand_mode = 1
+
+[node name="Characters" type="Node" parent="."]
+
+[node name="AnxiousCharacterStateBar" parent="Characters" instance=ExtResource("2_wtwul")]
+reality_stone_label_position = Vector2(180, 310)
+
+[node name="AnxiousCharacter" parent="Characters" instance=ExtResource("4_5rdio")]
+position = Vector2(358, 251)
+
+[node name="AnxiousCharacterManager" parent="Characters" node_paths=PackedStringArray("character", "state_bar") instance=ExtResource("4_t203h")]
+ability_2_scene = ExtResource("5_t203h")
+character = NodePath("../AnxiousCharacter")
+state_bar = NodePath("../AnxiousCharacterStateBar")
+
+[node name="Line" type="Node" parent="."]
+
+[node name="Line" parent="Line" instance=ExtResource("3_0qvsr")]
+
+[node name="Line2" parent="Line" instance=ExtResource("3_0qvsr")]
+line_index = 1
+
+[node name="Line3" parent="Line" instance=ExtResource("3_0qvsr")]
+position = Vector2(-21, 54)
+line_index = 2
+
+[node name="ObjectDetectors" type="Node" parent="."]
+
+[node name="ObjectDetector2" parent="ObjectDetectors" instance=ExtResource("13_5rdio")]
+line_index = 1
+
+[node name="ObjectDetector3" parent="ObjectDetectors" instance=ExtResource("13_5rdio")]
+line_index = 2
+
+[node name="ObjectDetector" parent="ObjectDetectors" instance=ExtResource("13_5rdio")]
+
+[node name="ObjectDetector4" parent="ObjectDetectors" instance=ExtResource("13_5rdio")]
+is_ground = 1
+
+[node name="ObjectDetector5" parent="ObjectDetectors" instance=ExtResource("13_5rdio")]
+is_ground = 1
+line_index = 1
+
+[node name="ObjectDetector6" parent="ObjectDetectors" instance=ExtResource("13_5rdio")]
+is_ground = 1
+line_index = 2
+
+[node name="Obstacles" type="Node" parent="."]
+
+[node name="ObstacleIceGenerator" parent="Obstacles" instance=ExtResource("8_nrj5r")]
+object_scene = ExtResource("8_ttx1g")
+
+[node name="ObstacleController" parent="Obstacles" instance=ExtResource("9_kuehh")]
+
+[node name="ObstacleIcePickGenerator" parent="Obstacles" instance=ExtResource("8_nrj5r")]
+object_scene = ExtResource("9_wtwul")
+is_ground = 1
+
+[node name="LevelUI" type="Node" parent="."]
+
+[node name="GameoverUI" parent="LevelUI" instance=ExtResource("6_nrj5r")]
+visible = false
+
+[node name="LevelStateUI" parent="LevelUI" instance=ExtResource("10_0mcx1")]
+transition_dialogue_text = "过场文字2"
+next_scene = "res://scenes/level/game_scene_2.tscn"
+
+[node name="Items" type="Node" parent="."]
+
+[node name="ItemRealityStoneGenerator" parent="Items" instance=ExtResource("12_1h53p")]
+object_scene = ExtResource("15_ttx1g")
+is_ground = 1
+
+[node name="ItemHealthPotionGenerator" parent="Items" instance=ExtResource("12_1h53p")]
+object_scene = ExtResource("10_0qvsr")
+
+[node name="ItemFireballInBottleGenerator" parent="Items" instance=ExtResource("12_1h53p")]
+object_scene = ExtResource("16_1h53p")

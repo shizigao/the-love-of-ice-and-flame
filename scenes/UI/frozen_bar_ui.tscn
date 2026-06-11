@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=3 uid="uid://biwn7p2quju17"]
+
+[ext_resource type="PackedScene" uid="uid://c8rs4aic1qf2k" path="res://scenes/UI/abstact_bar_ui.tscn" id="1_65gpe"]
+[ext_resource type="Script" uid="uid://os8g14lhypq4" path="res://scripts/UI/frozen_bar_ui.gd" id="2_p0jan"]
+
+[sub_resource type="Gradient" id="Gradient_65gpe"]
+colors = PackedColorArray(0.23633403, 0.2363343, 0.23633412, 1, 0.31925523, 0.31925526, 0.31925526, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_p0jan"]
+gradient = SubResource("Gradient_65gpe")
+width = 1200
+height = 215
+
+[sub_resource type="Gradient" id="Gradient_wa2c0"]
+colors = PackedColorArray(0, 0.8, 1, 1, 0, 0.31764707, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_835m7"]
+gradient = SubResource("Gradient_wa2c0")
+width = 1200
+height = 215
+
+[node name="FrozenBarUI" instance=ExtResource("1_65gpe")]
+script = ExtResource("2_p0jan")
+
+[node name="Red" parent="." index="0"]
+texture_progress = SubResource("GradientTexture2D_p0jan")
+
+[node name="Green" parent="." index="1"]
+texture_progress = SubResource("GradientTexture2D_835m7")

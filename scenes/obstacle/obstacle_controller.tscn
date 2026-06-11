@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://tm18labs7xq5"]
+
+[ext_resource type="Script" uid="uid://bt0hatcyhsx7a" path="res://scripts/obstacle/obstacle_controller.gd" id="1_3yabe"]
+
+[node name="ObstacleController" type="Node"]
+script = ExtResource("1_3yabe")

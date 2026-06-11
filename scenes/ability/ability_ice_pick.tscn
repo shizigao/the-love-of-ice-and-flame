@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://od8bdsxailyi"]
+
+[ext_resource type="PackedScene" uid="uid://ddqynr4d5gyug" path="res://scenes/ability/abstract_ability.tscn" id="1_tvat8"]
+[ext_resource type="Script" uid="uid://cm18nda6ii7fi" path="res://scripts/ability/ability_ice_pick.gd" id="2_l7fqw"]
+[ext_resource type="Texture2D" uid="uid://36ewerridu1m" path="res://assets/pictures/obstacle/obstacle_ice_pick.png" id="3_ciyia"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pyn8r"]
+size = Vector2(99, 392)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e5y32"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ciyia")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AbilityIcePick" instance=ExtResource("1_tvat8")]
+rotation = -1.5588474
+scale = Vector2(0.6, 0.6)
+script = ExtResource("2_l7fqw")
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(5.5, 1)
+shape = SubResource("RectangleShape2D_pyn8r")
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+sprite_frames = SubResource("SpriteFrames_e5y32")

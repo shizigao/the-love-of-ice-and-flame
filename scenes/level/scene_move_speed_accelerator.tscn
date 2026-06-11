@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctc8x4lpthvkj"]
+
+[ext_resource type="Script" uid="uid://brkijebpvxo8m" path="res://scripts/level/scene_move_speed_accelerator.gd" id="1_jv376"]
+
+[node name="SceneMoveSpeedAccelerator" type="Node"]
+script = ExtResource("1_jv376")

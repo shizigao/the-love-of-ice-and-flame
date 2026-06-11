@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://dahjelqj26dlq"]
+
+[ext_resource type="PackedScene" uid="uid://ddqynr4d5gyug" path="res://scenes/ability/abstract_ability.tscn" id="1_mj5g0"]
+[ext_resource type="Texture2D" uid="uid://b6vyjnxk3tuwt" path="res://assets/pictures/obstacle/fireball.png" id="2_7ot41"]
+[ext_resource type="Script" uid="uid://c8yoqxjfp2p33" path="res://scripts/ability/ability_fireball.gd" id="2_wp80s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wp80s"]
+size = Vector2(185, 117)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2sjty"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7ot41")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AbilityFireball" instance=ExtResource("1_mj5g0")]
+script = ExtResource("2_wp80s")
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(5.5, -3.5)
+shape = SubResource("RectangleShape2D_wp80s")
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+position = Vector2(-33, -13)
+rotation = 0.63059527
+sprite_frames = SubResource("SpriteFrames_2sjty")

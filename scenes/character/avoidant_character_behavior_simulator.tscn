@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbx4hvpg68f2u"]
+
+[ext_resource type="Script" uid="uid://dfsqjpla7oore" path="res://scripts/character/avoidant_character_behavior_simulator.gd" id="1_3oqkb"]
+
+[node name="AvoidantCharacterBehaviorSimulator" type="Node"]
+script = ExtResource("1_3oqkb")
+
+[node name="EnergyTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="EnergyTimer" to="." method="_on_energy_timer_timeout"]

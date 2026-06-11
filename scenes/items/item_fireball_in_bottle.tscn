@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://yb7ft4ilx8gf"]
+
+[ext_resource type="PackedScene" uid="uid://ddrcidat7hauy" path="res://scenes/items/abstract_item.tscn" id="1_gssc4"]
+[ext_resource type="Texture2D" uid="uid://bcq02xbolrham" path="res://assets/pictures/items/fireball_bottle.png" id="2_jb2rr"]
+[ext_resource type="Script" uid="uid://b74nyk137xmqj" path="res://scripts/items/item_fireball_in_bottle.gd" id="2_w3h4w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3h4w"]
+size = Vector2(101.666664, 146.66666)
+
+[node name="ItemFireballInBottle" instance=ExtResource("1_gssc4")]
+script = ExtResource("2_w3h4w")
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(-0.8333333, 3.3333333)
+shape = SubResource("RectangleShape2D_w3h4w")
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_jb2rr")

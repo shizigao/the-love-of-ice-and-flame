@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://b0mge8kcgduoh"]
+
+[ext_resource type="Script" uid="uid://dt2qafe2wbnkp" path="res://scripts/tutorial/game_tutorial_1.gd" id="1_8slvh"]
+[ext_resource type="Texture2D" uid="uid://81ftwrhvoj0t" path="res://assets/游戏说明/12.png" id="2_8slvh"]
+[ext_resource type="Texture2D" uid="uid://dvplfyg3b8a10" path="res://assets/游戏说明/13.png" id="3_5uv1n"]
+[ext_resource type="Texture2D" uid="uid://b4jbgd2uu7e6s" path="res://assets/游戏说明/14.png" id="4_1nufr"]
+[ext_resource type="Texture2D" uid="uid://cd2mdt45mq1mk" path="res://assets/游戏说明/15.png" id="5_646i7"]
+[ext_resource type="Texture2D" uid="uid://doyy0bhbjso8n" path="res://assets/游戏说明/tutorial_4_pic.png" id="6_5uv1n"]
+
+[node name="GameTutorial4" type="Node2D" node_paths=PackedStringArray("tutorial_array")]
+script = ExtResource("1_8slvh")
+tutorial_array = [NodePath("Tutorial1/TextureRect"), NodePath("Tutorial2/TextureRect"), NodePath("Tutorial3/TextureRect"), NodePath("Tutorial4/TextureRect"), NodePath("Tutorial5/TextureRect")]
+next_scene_path = "res://scenes/level/game_scene_4.tscn"
+
+[node name="Tutorial1" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial1"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8slvh")
+
+[node name="Tutorial2" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial2"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_5uv1n")
+
+[node name="Tutorial3" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial3"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_1nufr")
+
+[node name="Tutorial4" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial4"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_646i7")
+
+[node name="Tutorial5" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial5"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_5uv1n")

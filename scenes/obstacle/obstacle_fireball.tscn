@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://eg2q3acsuiq2"]
+
+[ext_resource type="PackedScene" uid="uid://dyo8v41ecjv1u" path="res://scenes/obstacle/abstract_obstacle.tscn" id="1_6e82c"]
+[ext_resource type="Script" uid="uid://d2ymlwie0y258" path="res://scripts/obstacle/obstacle_fireball.gd" id="2_5tv70"]
+[ext_resource type="Texture2D" uid="uid://b6vyjnxk3tuwt" path="res://assets/pictures/obstacle/fireball.png" id="3_f1hhm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q48ua"]
+radius = 65.511925
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_svpsd"]
+size = Vector2(20.000013, 26.25)
+
+[node name="ObstacleFireball" instance=ExtResource("1_6e82c")]
+script = ExtResource("2_5tv70")
+
+[node name="Area2D" parent="." index="0"]
+position = Vector2(25, -67)
+
+[node name="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(-65.5, -4.25)
+shape = SubResource("CircleShape2D_q48ua")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(1.0000067, -81.125)
+shape = SubResource("RectangleShape2D_svpsd")
+
+[node name="Sprite2D" parent="." index="2"]
+position = Vector2(27, -63.999992)
+rotation = -2.5570064
+texture = ExtResource("3_f1hhm")

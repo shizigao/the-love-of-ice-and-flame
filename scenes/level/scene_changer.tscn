@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://1yw22q2rij5a"]
+
+[ext_resource type="Script" uid="uid://dxxfn2gn0tqjd" path="res://scripts/level/scene_changer.gd" id="1_3o8pd"]
+
+[node name="SceneChanger" type="Node"]
+script = ExtResource("1_3o8pd")

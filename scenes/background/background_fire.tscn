@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvwsta0qhidn0"]
+
+[ext_resource type="Script" uid="uid://bb46awwuney5w" path="res://scripts/background/background_fire.gd" id="1_p3t1a"]
+[ext_resource type="Texture2D" uid="uid://bium4ef0m2eo0" path="res://assets/pictures/background/QQ20260428-224309.png" id="2_kgu5x"]
+
+[node name="BackgroundFire" type="Parallax2D"]
+repeat_size = Vector2(4126, 0)
+script = ExtResource("1_p3t1a")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -464.0
+offset_top = -396.0
+offset_right = 3676.0
+offset_bottom = 1642.0
+texture = ExtResource("2_kgu5x")
